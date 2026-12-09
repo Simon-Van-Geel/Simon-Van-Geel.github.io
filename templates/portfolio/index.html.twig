@@ -1,0 +1,119 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ profile.name }} — Web Développeur{% endblock %}
+
+{% block body %}
+    {# HERO BANNER #}
+    <section class="hero-banner">
+        <div class="hero-shapes" aria-hidden="true">
+            <div class="blob blob--hero-light"></div>
+            <div class="blob blob--hero-dark"></div>
+        </div>
+
+        <div class="hero-banner__content">
+            <h1>
+                {% for line in profile.heroLines %}
+                    <span>{{ line }}</span>
+                {% endfor %}
+            </h1>
+        </div>
+
+        <a href="#a-propos" class="scroll-cue" aria-label="Descendre vers la présentation">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </a>
+    </section>
+
+    {# ABOUT & SKILLS #}
+    <section id="a-propos" class="about-section">
+        <div class="about-card" data-reveal-target="item">
+            <h2>{{ profile.aboutTitle }}</h2>
+            <p>{{ profile.aboutBody }}</p>
+            <p class="about-links">
+                <a href="{{ path('app_project_show', {slug: 'chalet-location'}) }}">Voir mon TFE</a>
+                <span>·</span>
+                <a href="{{ profile.githubRepos }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <span>·</span>
+                <a href="{{ profile.linkedinUrl }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </p>
+        </div>
+
+        <div class="skills-grid">
+            {% for skill in skills %}
+                <article class="skill-col" data-reveal-target="item">
+                    <h3>{{ skill.title }}</h3>
+                    <ul class="skill-items">
+                        {% for item in skill.items %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    {# WORK SHOWCASE (IMAGE-FIRST ALTERNATING ROWS) #}
+    <section id="projets" class="work-section">
+        {% for project in projects %}
+            <article class="work-row {{ loop.index is even ? 'work-row--reverse' : '' }} {{ project.featured ? 'work-row--featured' : '' }}" data-reveal-target="item">
+                <div class="work-visual">
+                    <div class="blob blob--work" aria-hidden="true"></div>
+                    <a href="{{ path('app_project_show', {slug: project.slug}) }}" class="work-shot-group">
+                        <img
+                            src="{{ asset(project.coverImage) }}"
+                            alt="{{ project.title }}"
+                            class="work-shot-main"
+                            loading="lazy"
+                        >
+                        {% if project.secondaryImages is not empty %}
+                            <div class="work-shot-strip">
+                                {% for extra in project.secondaryImages %}
+                                    <img src="{{ asset(extra) }}" alt="{{ project.title }} — aperçu {{ loop.index }}" loading="lazy">
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </a>
+                </div>
+
+                <div class="work-copy">
+                    <span class="work-kicker">{{ project.contextLabel }}</span>
+                    <h3>{{ project.title }}</h3>
+                    <p>{{ project.summary }}</p>
+                    <a href="{{ path('app_project_show', {slug: project.slug}) }}" class="work-link">
+                        Voir les images du projet
+                    </a>
+                </div>
+            </article>
+        {% endfor %}
+    </section>
+
+    {# CONTACT SECTION #}
+    <section id="contact" class="contact-section">
+        <div class="contact-banner" data-reveal-target="item">
+            <div class="blob blob--contact" aria-hidden="true"></div>
+            <h2>Me <span>contacter</span></h2>
+            <p class="contact-sub">
+                Disponible pour un poste de développeur web en Belgique ({{ profile.location }}).
+            </p>
+            <div class="contact-cards">
+                <a href="mailto:{{ profile.email }}" class="contact-item">
+                    <span>E-mail</span>
+                    <strong>{{ profile.email }}</strong>
+                </a>
+                <a href="tel:{{ profile.phoneHref }}" class="contact-item">
+                    <span>Téléphone</span>
+                    <strong>{{ profile.phoneDisplay }}</strong>
+                </a>
+                <a href="{{ profile.linkedinUrl }}" target="_blank" rel="noopener noreferrer" class="contact-item">
+                    <span>LinkedIn</span>
+                    <strong>Simon Van Geel</strong>
+                </a>
+                <a href="{{ profile.githubRepos }}" target="_blank" rel="noopener noreferrer" class="contact-item">
+                    <span>GitHub</span>
+                    <strong>{{ profile.handle }}</strong>
+                </a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ project.title }} — {{ profile.name }}{% endblock %}
+{% block meta_description %}{{ project.summary }}{% endblock %}
+
+{% block body %}
+    <article class="project-page">
+        {# PROJECT HERO #}
+        <header class="project-banner">
+            <div class="blob blob--project-head" aria-hidden="true"></div>
+            <div class="project-banner__inner">
+                <span class="work-kicker">{{ project.contextLabel }}</span>
+                <h1>{{ project.title }}</h1>
+            </div>
+        </header>
+
+        <div class="project-lead-visual">
+            <img src="{{ asset(project.coverImage) }}" alt="{{ project.title }}">
+        </div>
+
+        {# STORY BOX #}
+        <section class="project-story">
+            <div class="story-box">
+                <h2>{{ project.storyTitle }}</h2>
+                <p>{{ project.storyBody }}</p>
+
+                {% if project.highlights is not empty %}
+                    <ul class="story-list">
+                        {% for point in project.highlights %}
+                            <li>{{ point }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+
+                <div class="story-meta">
+                    <div class="tool-list">
+                        {% for tool in project.tools %}
+                            <span>{{ tool }}</span>
+                        {% endfor %}
+                    </div>
+                    <a href="{{ project.githubUrl }}" target="_blank" rel="noopener noreferrer" class="work-link">
+                        Voir le dépôt sur GitHub
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        {# VISUAL GALLERY #}
+        <section class="project-gallery" data-controller="lightbox">
+            <div class="gallery-stack">
+                {% for image in project.gallery %}
+                    <figure class="gallery-shot">
+                        <button
+                            type="button"
+                            class="gallery-shot__btn"
+                            data-action="click->lightbox#open"
+                            data-lightbox-src-param="{{ asset(image.src) }}"
+                            data-lightbox-caption-param="{{ image.caption }}"
+                            data-lightbox-alt-param="{{ image.alt }}"
+                        >
+                            <img src="{{ asset(image.src) }}" alt="{{ image.alt }}" loading="lazy">
+                        </button>
+                        <figcaption>{{ image.caption }}</figcaption>
+                    </figure>
+                {% endfor %}
+            </div>
+
+            <div
+                class="lightbox-modal"
+                data-lightbox-target="modal"
+                data-action="click->lightbox#closeOnBackdrop keydown.esc@window->lightbox#close"
+                hidden
+                role="dialog"
+                aria-modal="true"
+                aria-label="Agrandissement de l'image"
+            >
+                <div class="lightbox-dialog">
+                    <button type="button" class="lightbox-close" data-action="click->lightbox#close" aria-label="Fermer">×</button>
+                    <img src="" alt="" data-lightbox-target="image">
+                    <p data-lightbox-target="caption"></p>
+                </div>
+            </div>
+        </section>
+
+        {# UP NEXT BANNER #}
+        <section class="next-project-banner">
+            <a href="{{ path('app_project_show', {slug: nextProject.slug}) }}">
+                <span>Projet suivant</span>
+                <strong>{{ nextProject.title }}</strong>
+            </a>
+        </section>
+    </article>
+{% endblock %}
