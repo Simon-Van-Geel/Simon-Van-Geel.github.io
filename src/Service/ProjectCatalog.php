@@ -19,7 +19,7 @@ final class ProjectCatalog
      *     phoneHref: string,
      *     heroLines: string[],
      *     aboutTitle: string,
-     *     aboutBody: string,
+     *     aboutParagraphs: string[],
      *     githubProfile: string,
      *     githubRepos: string,
      *     linkedinUrl: string
@@ -37,11 +37,14 @@ final class ProjectCatalog
             'phoneHref' => '+32496087599',
             'heroLines' => [
                 'Simon Van Geel.',
-                'Web Développeur.',
-                'Belgique.',
+                'Développeur Web Full-Stack.',
+                'Namur, Belgique.',
             ],
-            'aboutTitle' => 'Salut, moi c’est Simon',
-            'aboutBody' => 'Formé en développement web à l’EAFC Namur-Cadets (2024–2026), j’ai aussi effectué mon stage à la Province de Namur où j’ai conçu from scratch le nouvel annuaire du personnel et son organigramme, intégrés à SharePoint. J’aime concevoir des applications web claires et complètes, du front-end au back-end. Français langue maternelle, anglais professionnel.',
+            'aboutTitle' => 'Concevoir des applications web fiables, de A à Z.',
+            'aboutParagraphs' => [
+                'Développeur web full-stack orienté <strong>Symfony et Vue.js</strong>, je conçois des applications robustes, maintenables et pensées pour leurs utilisateurs.',
+                'Diplômé de l’EAFC Namur-Cadets (2026), j’ai mis mes compétences en pratique lors de mon stage à la <strong>Province de Namur</strong>, où j’ai développé de A à Z le nouvel annuaire du personnel et son organigramme, intégrés à SharePoint. J’interviens aussi bien sur l’architecture back-end que sur l’interface, avec une attention particulière portée à la clarté du code.',
+            ],
             'githubProfile' => 'https://github.com/Simon-Van-Geel',
             'githubRepos' => 'https://github.com/Simon-Van-Geel?tab=repositories',
             'linkedinUrl' => 'https://www.linkedin.com/in/simon-van-geel-4288a1433/',
@@ -78,6 +81,12 @@ final class ProjectCatalog
                     'Git / GitHub & GitHub Actions',
                     'Symfony CLI / Apache',
                     'Intégration SharePoint',
+                ],
+            ],
+            [
+                'title' => 'Langues',
+                'items' => [
+                    'Français (langue maternelle) · Anglais (professionnel)',
                 ],
             ],
         ];
@@ -127,10 +136,10 @@ final class ProjectCatalog
         return new Project(
             slug: 'chalet-location',
             title: 'Chalet Gérardmer',
-            contextLabel: 'Travail de Fin d’Études · EAFC Namur-Cadets',
+            contextLabel: 'Travail de Fin d’Études · EAFC Namur-Cadets (2026)',
             featured: true,
             githubUrl: 'https://github.com/Simon-Van-Geel/chalet-location',
-            summary: 'Site de réservation pour un chalet modulable dans les Vosges, réalisé pour mon TFE. Les visiteurs peuvent louer un seul étage ou le chalet complet selon leurs dates et régler leur séjour en ligne.',
+            summary: 'Plateforme de réservation pour un chalet modulable dans les Vosges. Gestion dynamique des disponibilités par étage ou chalet complet, paiement en ligne via Stripe et notifications automatisées.',
             storyTitle: 'Louer un étage ou tout le chalet.',
             storyBody: 'Pour mon Travail de Fin d’Études à l’EAFC Namur-Cadets, j’ai imaginé une plateforme complète pour un chalet situé à Gérardmer. Le visiteur découvre les espaces en photos, consulte les activités de la région, vérifie les disponibilités en direct et réserve son séjour en versant un acompte, tandis que le propriétaire gère le planning et les tarifs depuis son espace dédié.',
             highlights: [
@@ -190,7 +199,7 @@ final class ProjectCatalog
             contextLabel: 'Projet Symfony · 2025',
             featured: false,
             githubUrl: 'https://github.com/Simon-Van-Geel/gallery-symfony',
-            summary: 'Une galerie d’art en ligne qui permet de découvrir des tableaux classés par catégorie et technique, de consulter chaque œuvre en détail et de laisser un avis.',
+            summary: 'Galerie d’art en ligne développée sous Symfony. Filtrage des œuvres par catégorie et technique, fiches détaillées et système d’avis utilisateurs.',
             storyTitle: 'Mettre les œuvres au premier plan.',
             storyBody: 'Conçu avec Symfony, ce projet regroupe un carrousel d’exposition dès l’accueil, un catalogue paginé, des fiches détaillées avec dimensions et technique utilisée, ainsi qu’une page équipe et un espace d’administration pour publier de nouveaux tableaux et modérer les commentaires.',
             highlights: [

@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{% block meta_description %}Portfolio de Simon Van Geel — Web Développeur en Belgique. Découvrez mon TFE Chalet Gérardmer et mes réalisations.{% endblock %}">
-    <title>{% block title %}Simon Van Geel — Web Développeur{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Portfolio de Simon Van Geel — Développeur Web Full-Stack en Belgique. Découvrez mon TFE Chalet Gérardmer et mes réalisations.{% endblock %}">
+    <title>{% block title %}Simon Van Geel — Développeur Web Full-Stack{% endblock %}</title>
 
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22><rect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231a202b%22/><text x=%2250%25%22 y=%2254%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-weight=%22800%22 font-size=%2224%22 fill=%22%2300e7ea%22>S.</text></svg>">
 
@@ -22,7 +22,7 @@
     {# Cadre fixe minimaliste #}
     <header class="top-chrome">
         <a href="{{ path('app_home') }}" class="brand-mark" aria-label="Accueil Simon Van Geel">
-            simon<span>.</span>
+            SVG<span>.</span>
         </a>
 
         <button
@@ -53,7 +53,8 @@
             <div class="menu-col">
                 <span class="menu-heading">Profil</span>
                 <a href="{{ path('app_home') }}" data-action="click->navbar#close">Accueil</a>
-                <a href="{{ path('app_home') }}#a-propos" data-action="click->navbar#close">À propos &amp; Compétences</a>
+                <a href="{{ path('app_home') }}#a-propos" data-action="click->navbar#close">À propos</a>
+                <a href="{{ path('app_home') }}#projets" data-action="click->navbar#close">Projets</a>
                 <a href="{{ path('app_home') }}#contact" data-action="click->navbar#close">Contact</a>
             </div>
             <div class="menu-col">

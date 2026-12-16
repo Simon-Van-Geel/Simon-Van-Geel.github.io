@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ profile.name }} — Web Développeur{% endblock %}
+{% block title %}{{ profile.name }} — Développeur Web Full-Stack{% endblock %}
 
 {% block body %}
     {# HERO BANNER #}
@@ -29,7 +29,9 @@
     <section id="a-propos" class="about-section">
         <div class="about-card" data-reveal-target="item">
             <h2>{{ profile.aboutTitle }}</h2>
-            <p>{{ profile.aboutBody }}</p>
+            {% for paragraph in profile.aboutParagraphs %}
+                <p{% if not loop.first %} style="margin-top: 1.1rem;"{% endif %}>{{ paragraph|raw }}</p>
+            {% endfor %}
             <p class="about-links">
                 <a href="{{ path('app_project_show', {slug: 'chalet-location'}) }}">Voir mon TFE</a>
                 <span>·</span>
@@ -41,7 +43,7 @@
 
         <div class="skills-grid">
             {% for skill in skills %}
-                <article class="skill-col" data-reveal-target="item">
+                <article class="skill-col"{% if skill.title == 'Langues' %} style="grid-column: 1 / -1;"{% endif %} data-reveal-target="item">
                     <h3>{{ skill.title }}</h3>
                     <ul class="skill-items">
                         {% for item in skill.items %}
@@ -102,7 +104,7 @@
             <div class="blob blob--contact" aria-hidden="true"></div>
             <h2>Me <span>contacter</span></h2>
             <p class="contact-sub">
-                Disponible pour un poste de développeur web en Belgique ({{ profile.location }}).
+                Disponible pour un poste de développeur web en région de <strong>Namur, Philippeville</strong> et alentours (ou en hybride/télétravail).
             </p>
             <div class="contact-cards">
                 <a href="mailto:{{ profile.email }}" class="contact-item">
@@ -115,11 +117,11 @@
                 </a>
                 <a href="{{ profile.linkedinUrl }}" target="_blank" rel="noopener noreferrer" class="contact-item">
                     <span>LinkedIn</span>
-                    <strong>Simon Van Geel</strong>
+                    <strong>Voir mon profil ↗</strong>
                 </a>
                 <a href="{{ profile.githubRepos }}" target="_blank" rel="noopener noreferrer" class="contact-item">
                     <span>GitHub</span>
-                    <strong>{{ profile.handle }}</strong>
+                    <strong>Voir mes dépôts ↗</strong>
                 </a>
             </div>
         </div>
