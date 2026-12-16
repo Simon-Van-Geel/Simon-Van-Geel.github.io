@@ -41,7 +41,7 @@ final class ProjectCatalog
                 'Belgique.',
             ],
             'aboutTitle' => 'Salut, moi c’est Simon',
-            'aboutBody' => 'Formé en développement web à l’EAFC Namur-Cadets (2024–2026), j’ai aussi effectué mon stage à la Province de Namur où j’ai conçu from scratch le nouvel annuaire du personnel et son organigramme, intégrés à SharePoint. J’aime concevoir des applications web claires et complètes, du front-end au back-end. Français langue maternelle, anglais B2.',
+            'aboutBody' => 'Formé en développement web à l’EAFC Namur-Cadets (2024–2026), j’ai aussi effectué mon stage à la Province de Namur où j’ai conçu from scratch le nouvel annuaire du personnel et son organigramme, intégrés à SharePoint. J’aime concevoir des applications web claires et complètes, du front-end au back-end. Français langue maternelle, anglais professionnel.',
             'githubProfile' => 'https://github.com/Simon-Van-Geel',
             'githubRepos' => 'https://github.com/Simon-Van-Geel?tab=repositories',
             'linkedinUrl' => 'https://www.linkedin.com/in/simon-van-geel-4288a1433/',
@@ -56,19 +56,29 @@ final class ProjectCatalog
         return [
             [
                 'title' => 'Back-end',
-                'items' => ['PHP', 'Symfony', 'MySQL', 'API REST'],
+                'items' => [
+                    'PHP / Symfony',
+                    'SQL / MySQL (Doctrine ORM)',
+                    'API REST',
+                    'Stripe (API & Webhooks)',
+                ],
             ],
             [
                 'title' => 'Front-end',
-                'items' => ['HTML5', 'CSS3', 'JavaScript', 'Vue.js', 'Twig', 'Hotwire Turbo', 'Stimulus'],
+                'items' => [
+                    'JavaScript / Vue.js',
+                    'Twig',
+                    'Hotwire (Turbo / Stimulus)',
+                    'HTML / CSS (Bootstrap, SCSS)',
+                ],
             ],
             [
                 'title' => 'Outils & Env.',
-                'items' => ['Git & GitHub', 'Wamp64', 'Stripe CLI', 'SharePoint'],
-            ],
-            [
-                'title' => 'Langues',
-                'items' => ['Français (C2)', 'Anglais (B2)'],
+                'items' => [
+                    'Git / GitHub & GitHub Actions',
+                    'Symfony CLI / Apache',
+                    'Intégration SharePoint',
+                ],
             ],
         ];
     }

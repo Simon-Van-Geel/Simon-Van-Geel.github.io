@@ -23,7 +23,7 @@ final class PortfolioControllerTest extends WebTestCase
         self::assertSelectorTextContains('body', 'simvangeel@gmail.com');
         self::assertCount(0, $crawler->filter('form'));
         self::assertCount(2, $crawler->filter('.work-row'));
-        self::assertCount(4, $crawler->filter('.skill-col'));
+        self::assertCount(3, $crawler->filter('.skill-col'));
     }
 
     public function testTfeRouteRedirectsToChaletLocationPage(): void
