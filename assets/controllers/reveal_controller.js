@@ -4,6 +4,14 @@ export default class extends Controller {
     static targets = ['item'];
 
     connect() {
+        if (
+            typeof CSS !== 'undefined' &&
+            typeof CSS.supports === 'function' &&
+            CSS.supports('(animation-timeline: view()) and (animation-range: entry)')
+        ) {
+            return;
+        }
+
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) {
             this.itemTargets.forEach((el) => el.classList.add('is-visible'));
             return;

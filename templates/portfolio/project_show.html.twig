@@ -15,7 +15,13 @@
         </header>
 
         <div class="project-lead-visual">
-            <img src="{{ asset(project.coverImage) }}" alt="{{ project.title }}">
+            <img
+                src="{{ asset(project.coverImage) }}"
+                alt="{{ project.title }}"
+                width="1440"
+                height="900"
+                fetchpriority="high"
+            >
         </div>
 
         {# STORY BOX #}
@@ -58,28 +64,34 @@
                             data-lightbox-caption-param="{{ image.caption }}"
                             data-lightbox-alt-param="{{ image.alt }}"
                         >
-                            <img src="{{ asset(image.src) }}" alt="{{ image.alt }}" loading="lazy">
+                            <img
+                                src="{{ asset(image.src) }}"
+                                alt="{{ image.alt }}"
+                                width="1440"
+                                height="900"
+                                loading="lazy"
+                            >
                         </button>
                         <figcaption>{{ image.caption }}</figcaption>
                     </figure>
                 {% endfor %}
             </div>
 
-            <div
+            <dialog
                 class="lightbox-modal"
-                data-lightbox-target="modal"
-                data-action="click->lightbox#closeOnBackdrop keydown.esc@window->lightbox#close"
-                hidden
-                role="dialog"
-                aria-modal="true"
+                closedby="any"
                 aria-label="Agrandissement de l'image"
+                data-lightbox-target="modal"
+                data-action="close->lightbox#onClose"
             >
                 <div class="lightbox-dialog">
-                    <button type="button" class="lightbox-close" data-action="click->lightbox#close" aria-label="Fermer">×</button>
-                    <img src="" alt="" data-lightbox-target="image">
+                    <form method="dialog">
+                        <button type="submit" class="lightbox-close" aria-label="Fermer">×</button>
+                    </form>
+                    <img alt="" data-lightbox-target="image">
                     <p data-lightbox-target="caption"></p>
                 </div>
-            </div>
+            </dialog>
         </section>
 
         {# UP NEXT BANNER #}

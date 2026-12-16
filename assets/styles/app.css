@@ -1,3 +1,13 @@
+@view-transition {
+    navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    @view-transition {
+        navigation: none;
+    }
+}
+
 :root {
     --bg: #273040;
     --bg-deep: #1b222e;
@@ -25,9 +35,14 @@
 }
 
 html {
-    scroll-behavior: smooth;
     scrollbar-color: #3a465c var(--bg-deep);
     scrollbar-width: thin;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
 }
 
 body.page-body {
@@ -49,6 +64,7 @@ body.page-body {
 img {
     display: block;
     max-width: 100%;
+    height: auto;
 }
 
 a {
@@ -143,6 +159,8 @@ a {
     display: grid;
     place-items: center;
     padding: 2rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     opacity: 0;
     transition: opacity 0.25s ease;
 }
@@ -183,7 +201,12 @@ a {
 
 .menu-col a:hover {
     color: var(--accent);
-    transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .menu-col a:hover {
+        transform: translateX(4px);
+    }
 }
 
 /* Side Edge Chrome (Desktop) */
@@ -294,7 +317,6 @@ a {
     width: min(520px, 78vw);
     height: min(520px, 78vw);
     background: var(--bg-blob);
-    animation: slowDrift 38s linear infinite;
 }
 
 .blob--hero-dark {
@@ -303,7 +325,16 @@ a {
     height: min(360px, 56vw);
     background: var(--bg-blob-dark);
     transform: translate(18%, 12%);
-    animation: slowDrift 28s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .blob--hero-light {
+        animation: slowDrift 38s linear infinite;
+    }
+
+    .blob--hero-dark {
+        animation: slowDrift 28s linear infinite reverse;
+    }
 }
 
 .hero-banner__content {
@@ -346,7 +377,12 @@ a {
     z-index: 3;
     color: var(--muted);
     padding: 8px;
-    animation: gentleBounce 2.4s infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .scroll-cue {
+        animation: gentleBounce 2.4s infinite;
+    }
 }
 
 .scroll-cue:hover {
@@ -501,8 +537,10 @@ a {
     background: #1a202b;
 }
 
-.work-shot-group:hover .work-shot-main {
-    transform: translateY(-4px);
+@media (prefers-reduced-motion: no-preference) {
+    .work-shot-group:hover .work-shot-main {
+        transform: translateY(-4px);
+    }
 }
 
 .work-shot-strip {
@@ -631,8 +669,13 @@ a {
 }
 
 .contact-item:hover {
-    transform: translateY(-2px);
     border-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .contact-item:hover {
+        transform: translateY(-2px);
+    }
 }
 
 .contact-item span {
@@ -806,8 +849,10 @@ a {
     aspect-ratio: 16 / 9;
 }
 
-.gallery-shot__btn:hover img {
-    transform: scale(1.02);
+@media (prefers-reduced-motion: no-preference) {
+    .gallery-shot__btn:hover img {
+        transform: scale(1.02);
+    }
 }
 
 .gallery-shot figcaption {
@@ -816,20 +861,31 @@ a {
     color: var(--muted);
 }
 
-/* Lightbox */
+/* Lightbox (Native <dialog>) */
 .lightbox-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 90;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    width: min(1000px, calc(100vw - 3rem));
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+}
+
+.lightbox-modal:modal {
+    overscroll-behavior: contain;
+}
+
+.lightbox-modal::backdrop {
     background: rgba(16, 21, 30, 0.94);
-    display: grid;
-    place-items: center;
-    padding: 1.5rem;
+    overflow: hidden;
+    overscroll-behavior: contain;
 }
 
 .lightbox-dialog {
     position: relative;
-    max-width: 1000px;
     width: 100%;
 }
 
@@ -894,7 +950,28 @@ a {
     color: #fff;
 }
 
-/* Scroll Reveal */
+/* Scroll Reveal (CSS Scroll-Driven with JS IntersectionObserver fallback) */
+@keyframes revealEntry {
+    from {
+        opacity: 0;
+        transform: translateY(26px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+        [data-reveal-target="item"] {
+            animation: revealEntry linear both;
+            animation-timeline: view();
+            animation-range: entry 0% entry 28%;
+        }
+    }
+}
+
 .reveal-ready {
     opacity: 0;
     transform: translateY(26px);

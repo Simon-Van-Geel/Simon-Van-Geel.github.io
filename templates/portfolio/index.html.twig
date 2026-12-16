@@ -64,12 +64,20 @@
                             src="{{ asset(project.coverImage) }}"
                             alt="{{ project.title }}"
                             class="work-shot-main"
+                            width="1440"
+                            height="900"
                             loading="lazy"
                         >
                         {% if project.secondaryImages is not empty %}
                             <div class="work-shot-strip">
                                 {% for extra in project.secondaryImages %}
-                                    <img src="{{ asset(extra) }}" alt="{{ project.title }} — aperçu {{ loop.index }}" loading="lazy">
+                                    <img
+                                        src="{{ asset(extra) }}"
+                                        alt="{{ project.title }} — aperçu {{ loop.index }}"
+                                        width="1440"
+                                        height="900"
+                                        loading="lazy"
+                                    >
                                 {% endfor %}
                             </div>
                         {% endif %}
