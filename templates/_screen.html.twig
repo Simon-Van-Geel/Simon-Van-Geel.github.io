@@ -1,0 +1,12 @@
+{# Capture d’écran d’un projet, servie en 720 ou 1440 px selon la place disponible #}
+{% macro screen(name, alt, height, sizes, eager = false) %}
+    <img
+        src="{{ asset('images/projects/' ~ name ~ '-1440.webp') }}"
+        srcset="{{ asset('images/projects/' ~ name ~ '-720.webp') }} 720w, {{ asset('images/projects/' ~ name ~ '-1440.webp') }} 1440w"
+        sizes="{{ sizes }}"
+        alt="{{ alt }}"
+        width="1440"
+        height="{{ height }}"
+        {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+    >
+{% endmacro %}

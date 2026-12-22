@@ -16,16 +16,17 @@ final class PortfolioControllerTest extends WebTestCase
 
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('.brand-mark', 'SVG.');
-        self::assertSelectorTextContains('body', 'Développeur Web Full-Stack.');
+        self::assertSelectorTextContains('body', 'Développeur web full-stack');
         self::assertSelectorTextContains('body', 'Concevoir des applications web fiables, de A à Z.');
         self::assertSelectorTextContains('body', 'Langues');
-        self::assertSelectorTextContains('body', 'Français (langue maternelle) · Anglais (professionnel)');
+        self::assertSelectorTextContains('body', 'Anglais (professionnel)');
         self::assertSelectorTextContains('body', 'Chalet Gérardmer');
         self::assertSelectorTextContains('body', 'Art Gallery');
         self::assertSelectorTextNotContains('body', 'PC Express');
         self::assertSelectorTextContains('body', 'simvangeel@gmail.com');
-        self::assertSelectorTextContains('body', 'Voir mon profil ↗');
-        self::assertSelectorTextContains('body', 'Voir mes dépôts ↗');
+        self::assertSelectorTextContains('body', 'Province de Namur');
+        self::assertSelectorExists('a[href="/cv/cv-simon-van-geel.pdf"]');
+        self::assertSelectorExists('meta[property="og:image"]');
         self::assertCount(0, $crawler->filter('form'));
         self::assertCount(2, $crawler->filter('.work-row'));
         self::assertCount(4, $crawler->filter('.skill-col'));
@@ -46,6 +47,7 @@ final class PortfolioControllerTest extends WebTestCase
         foreach (['chalet-location', 'gallery-symfony'] as $slug) {
             $client->request('GET', '/projets/' . $slug);
             self::assertResponseIsSuccessful();
+            self::assertSelectorExists('.project-decisions dt');
         }
 
         $client->request('GET', '/projets/projet-web');

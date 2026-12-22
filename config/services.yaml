@@ -7,6 +7,8 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    # Adresse publique du site, utilisée pour les aperçus de partage et le sitemap
+    app.site_url: 'https://simon-van-geel.github.io'
 
 services:
     # default configuration for services in *this* file

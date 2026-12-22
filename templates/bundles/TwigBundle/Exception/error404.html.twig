@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Page introuvable, Simon Van Geel{% endblock %}
+{% block seo %}<meta name="robots" content="noindex">{% endblock %}
+
+{% block body %}
+    <section class="not-found">
+        <h1>Cette page n’existe pas</h1>
+        <p>L’adresse a peut-être changé. Mes projets et mes coordonnées sont sur la page d’accueil.</p>
+        <a href="{{ path('app_home') }}" class="button button--primary">Aller à l’accueil</a>
+    </section>
+{% endblock %}

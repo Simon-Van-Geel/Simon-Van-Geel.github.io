@@ -25,7 +25,7 @@ final class ProjectCatalogTest extends TestCase
         self::assertSame('chalet-location', $featured->slug);
         self::assertTrue($featured->featured);
         self::assertSame('https://github.com/Simon-Van-Geel/chalet-location', $featured->githubUrl);
-        self::assertCount(6, $featured->gallery);
+        self::assertCount(4, $featured->gallery);
     }
 
     public function testFindBySlugAndNext(): void
@@ -39,20 +39,28 @@ final class ProjectCatalogTest extends TestCase
         self::assertSame('chalet-location', $this->catalog->findNext('gallery-symfony')->slug);
     }
 
-    public function testAllReferencedAssetsExistInPublicDirectory(): void
+    public function testEveryScreenExistsInBothSizesWithTheDeclaredRatio(): void
     {
-        $publicDir = dirname(__DIR__, 2) . '/public/';
+        $dir = dirname(__DIR__, 2) . '/public/images/projects/';
 
         foreach ($this->catalog->getAll() as $project) {
-            self::assertFileExists($publicDir . $project->coverImage);
+            $names = [$project->coverImage, ...$project->secondaryImages, ...array_column($project->gallery, 'src')];
 
-            foreach ($project->secondaryImages as $secondary) {
-                self::assertFileExists($publicDir . $secondary);
-            }
+            foreach ($names as $name) {
+                self::assertFileExists($dir . $name . '-720.webp');
+                self::assertFileExists($dir . $name . '-1440.webp');
 
-            foreach ($project->gallery as $item) {
-                self::assertFileExists($publicDir . $item['src']);
+                $size = getimagesize($dir . $name . '-1440.webp');
+                self::assertIsArray($size);
+                self::assertSame([1440, $project->screenHeight], [$size[0], $size[1]]);
             }
         }
+    }
+
+    public function testInternshipAndEducationArePresented(): void
+    {
+        $places = array_column($this->catalog->getExperience(), 'place');
+
+        self::assertSame(['Province de Namur', 'EAFC Namur-Cadets'], $places);
     }
 }

@@ -17,7 +17,9 @@ final class ProjectCatalog
      *     email: string,
      *     phoneDisplay: string,
      *     phoneHref: string,
-     *     heroLines: string[],
+     *     role: string,
+     *     intro: string,
+     *     availability: string,
      *     aboutTitle: string,
      *     aboutParagraphs: string[],
      *     githubProfile: string,
@@ -35,15 +37,13 @@ final class ProjectCatalog
             'email' => 'simvangeel@gmail.com',
             'phoneDisplay' => '+32 496 08 75 99',
             'phoneHref' => '+32496087599',
-            'heroLines' => [
-                'Simon Van Geel.',
-                'Développeur Web Full-Stack.',
-                'Namur, Belgique.',
-            ],
+            'role' => 'Développeur web full-stack',
+            'intro' => 'Je construis des applications web avec Symfony et Vue.js, de la base de données à l’interface. En 2026, j’ai développé l’annuaire du personnel de la Province de Namur pendant mon stage, et une plateforme de réservation avec paiement Stripe pour mon travail de fin d’études.',
+            'availability' => 'Disponible pour un poste de développeur web à Namur, Philippeville et alentours, en hybride ou en télétravail.',
             'aboutTitle' => 'Concevoir des applications web fiables, de A à Z.',
             'aboutParagraphs' => [
-                'Développeur web full-stack orienté <strong>Symfony et Vue.js</strong>, je conçois des applications robustes, maintenables et pensées pour leurs utilisateurs.',
-                'Diplômé de l’EAFC Namur-Cadets (2026), j’ai mis mes compétences en pratique lors de mon stage à la <strong>Province de Namur</strong>, où j’ai développé de A à Z le nouvel annuaire du personnel et son organigramme, intégrés à SharePoint. J’interviens aussi bien sur l’architecture back-end que sur l’interface, avec une attention particulière portée à la clarté du code.',
+                'Je suis diplômé de l’EAFC Namur-Cadets depuis 2026. J’interviens aussi bien sur l’architecture back-end que sur l’interface, avec une attention particulière à la clarté du code.',
+                'À la Province de Namur comme pour mon travail de fin d’études, j’ai mené le projet en entier : conception, développement et documentation.',
             ],
             'githubProfile' => 'https://github.com/Simon-Van-Geel',
             'githubRepos' => 'https://github.com/Simon-Van-Geel?tab=repositories',
@@ -86,8 +86,36 @@ final class ProjectCatalog
             [
                 'title' => 'Langues',
                 'items' => [
-                    'Français (langue maternelle) · Anglais (professionnel)',
+                    'Français (langue maternelle)',
+                    'Anglais (professionnel)',
                 ],
+            ],
+        ];
+    }
+
+    /**
+     * @return array<int, array{period: string, title: string, place: string, summary: string, points: string[]}>
+     */
+    public function getExperience(): array
+    {
+        return [
+            [
+                'period' => 'Avril à mai 2026',
+                'title' => 'Stage de développeur web',
+                'place' => 'Province de Namur',
+                'summary' => 'Nouvel annuaire du personnel et organigramme de l’institution, en remplacement d’un système PHP obsolète.',
+                'points' => [
+                    'Application conçue et développée de zéro avec Symfony, puis intégrée à l’intranet SharePoint',
+                    'API interne modifiée avec l’équipe technique pour réduire les temps de chargement',
+                    'Documentation technique rédigée et projet transmis à l’équipe interne en fin de mission',
+                ],
+            ],
+            [
+                'period' => '2024 à 2026',
+                'title' => 'Formation Webdeveloper',
+                'place' => 'EAFC Namur-Cadets',
+                'summary' => 'Enseignement supérieur de type court (promotion sociale), conclu par la plateforme de réservation Chalet Gérardmer.',
+                'points' => [],
             ],
         ];
     }
@@ -136,12 +164,12 @@ final class ProjectCatalog
         return new Project(
             slug: 'chalet-location',
             title: 'Chalet Gérardmer',
-            contextLabel: 'Travail de Fin d’Études · EAFC Namur-Cadets (2026)',
+            contextLabel: 'Travail de fin d’études, 2026',
             featured: true,
             githubUrl: 'https://github.com/Simon-Van-Geel/chalet-location',
-            summary: 'Plateforme de réservation pour un chalet modulable dans les Vosges. Gestion dynamique des disponibilités par étage ou chalet complet, paiement en ligne via Stripe et notifications automatisées.',
+            summary: 'Plateforme de réservation pour un chalet modulable dans les Vosges. On réserve un étage ou le chalet complet, on paie l’acompte puis le solde avec Stripe, et le propriétaire gère tout depuis son tableau de bord.',
             storyTitle: 'Louer un étage ou tout le chalet.',
-            storyBody: 'Pour mon Travail de Fin d’Études à l’EAFC Namur-Cadets, j’ai imaginé une plateforme complète pour un chalet situé à Gérardmer. Le visiteur découvre les espaces en photos, consulte les activités de la région, vérifie les disponibilités en direct et réserve son séjour en versant un acompte, tandis que le propriétaire gère le planning et les tarifs depuis son espace dédié.',
+            storyBody: 'Pour mon travail de fin d’études à l’EAFC Namur-Cadets, j’ai imaginé une plateforme complète pour un chalet situé à Gérardmer. Le visiteur découvre les espaces en photos, consulte les activités de la région, vérifie les disponibilités en direct et réserve son séjour en versant un acompte, tandis que le propriétaire gère le planning et les tarifs depuis son espace dédié.',
             highlights: [
                 'Réservation au choix : rez-de-chaussée, 1er étage ou chalet complet',
                 'Calendrier des disponibilités et calcul automatique selon les saisons',
@@ -149,43 +177,47 @@ final class ProjectCatalog
                 'Galerie photo du chalet, avis clients et activités dans les Vosges',
             ],
             tools: ['Symfony', 'Vue.js', 'Stripe', 'MySQL'],
-            coverImage: 'images/screens/chalet-home.jpg',
-            secondaryImages: [
-                'images/screens/chalet-calendar.png',
-                'images/screens/chalet-floors.png',
-                'images/screens/chalet-account.png',
-                'images/screens/chalet-admin.png',
+            decisions: [
+                [
+                    'title' => 'Le prix se calcule sur le serveur',
+                    'text' => 'À la réservation, Symfony recalcule chaque nuit selon la saison, ajoute les services et en déduit l’acompte de 30 %. Le montant affiché dans le navigateur n’est jamais repris tel quel.',
+                ],
+                [
+                    'title' => 'Une réservation n’existe qu’une fois payée',
+                    'text' => 'Elle est créée à la réception du webhook Stripe, après vérification de sa signature. Un paiement abandonné ne bloque donc aucune date du calendrier.',
+                ],
+                [
+                    'title' => 'Le contrat part avec la confirmation',
+                    'text' => 'Dès que l’acompte est réglé, l’application génère le contrat en PDF et l’envoie au client en pièce jointe.',
+                ],
+                [
+                    'title' => 'Un solde impayé libère le séjour',
+                    'text' => 'Une commande Symfony annule les réservations dont le solde n’est pas réglé sept jours avant l’arrivée.',
+                ],
             ],
+            screenHeight: 790,
+            coverImage: 'chalet-home',
+            secondaryImages: ['chalet-calendar', 'chalet-admin'],
             gallery: [
                 [
-                    'src' => 'images/screens/chalet-calendar.png',
-                    'alt' => 'Calendrier de réservation et sélection des formules du chalet',
-                    'caption' => 'Choix de la formule et calendrier des disponibilités en direct',
+                    'src' => 'chalet-calendar',
+                    'alt' => 'Choix entre rez-de-chaussée, étage et chalet complet, au-dessus du calendrier',
+                    'caption' => 'Choix de la formule et des dates de séjour',
                 ],
                 [
-                    'src' => 'images/screens/chalet-floors.png',
-                    'alt' => 'Présentation des deux niveaux disponibles à la location',
-                    'caption' => 'Détails des logements : rez-de-chaussée ou étage panoramique',
+                    'src' => 'chalet-account',
+                    'alt' => 'Espace client avec l’acompte réglé et le solde restant à payer',
+                    'caption' => 'Espace client : suivi du séjour et paiement du solde',
                 ],
                 [
-                    'src' => 'images/screens/chalet-gallery.jpg',
-                    'alt' => 'Galerie photo intégrée sur le site du chalet',
-                    'caption' => 'Galerie photos du chalet et des espaces extérieurs',
+                    'src' => 'chalet-floors',
+                    'alt' => 'Présentation des deux niveaux du chalet avec leur prix par nuit',
+                    'caption' => 'Les deux logements : rez-de-chaussée et étage panoramique',
                 ],
                 [
-                    'src' => 'images/screens/chalet-account.png',
-                    'alt' => 'Espace client avec suivi de réservation et paiement du solde',
-                    'caption' => 'Espace client : suivi du séjour, acompte réglé et solde restant',
-                ],
-                [
-                    'src' => 'images/screens/chalet-admin.png',
-                    'alt' => 'Tableau de bord administrateur pour suivre les réservations',
-                    'caption' => 'Espace administrateur : suivi des réservations, messages et galerie',
-                ],
-                [
-                    'src' => 'images/screens/chalet-login.png',
-                    'alt' => 'Page de connexion à l’espace membre du chalet',
-                    'caption' => 'Écran de connexion vers l’espace client et propriétaire',
+                    'src' => 'chalet-admin',
+                    'alt' => 'Tableau de bord du propriétaire avec la liste filtrable des réservations',
+                    'caption' => 'Tableau de bord : réservations, messages, saisons, tarifs et avis',
                 ],
             ],
         );
@@ -196,37 +228,52 @@ final class ProjectCatalog
         return new Project(
             slug: 'gallery-symfony',
             title: 'Art Gallery',
-            contextLabel: 'Projet Symfony · 2025',
+            contextLabel: 'Projet de formation, 2025',
             featured: false,
             githubUrl: 'https://github.com/Simon-Van-Geel/gallery-symfony',
-            summary: 'Galerie d’art en ligne développée sous Symfony. Filtrage des œuvres par catégorie et technique, fiches détaillées et système d’avis utilisateurs.',
+            summary: 'Galerie d’art en ligne développée avec Symfony : catalogue paginé, fiches d’œuvres détaillées, commentaires des visiteurs et espace d’administration.',
             storyTitle: 'Mettre les œuvres au premier plan.',
-            storyBody: 'Conçu avec Symfony, ce projet regroupe un carrousel d’exposition dès l’accueil, un catalogue paginé, des fiches détaillées avec dimensions et technique utilisée, ainsi qu’une page équipe et un espace d’administration pour publier de nouveaux tableaux et modérer les commentaires.',
+            storyBody: 'Réalisé avec Symfony pendant ma formation, ce projet regroupe un carrousel d’exposition dès l’accueil, un catalogue paginé, des fiches détaillées avec dimensions et technique utilisée, ainsi qu’une page équipe et un espace d’administration pour publier de nouveaux tableaux et modérer les commentaires.',
             highlights: [
                 'Accueil avec carrousel d’œuvres et mise en avant des collections',
-                'Tri par catégories et techniques artistiques',
+                'Catalogue paginé, avec la catégorie et la technique de chaque œuvre',
                 'Fiche détaillée de chaque tableau avec espace commentaires',
-                'Interface d’administration pour gérer les œuvres et les avis',
+                'Administration pour gérer les œuvres et modérer les commentaires',
             ],
             tools: ['Symfony', 'Twig', 'PHP', 'MySQL'],
-            coverImage: 'images/screens/gallery-collection.jpg',
+            decisions: [
+                [
+                    'title' => 'Six œuvres par page',
+                    'text' => 'Le catalogue ne montre que les tableaux publiés, du plus récent au plus ancien, et se parcourt page par page.',
+                ],
+                [
+                    'title' => 'Des commentaires sous contrôle',
+                    'text' => 'Seuls les visiteurs connectés peuvent commenter une œuvre, et l’administrateur peut masquer ou republier chaque message.',
+                ],
+                [
+                    'title' => 'Une connexion protégée',
+                    'text' => 'Trois tentatives de connexion par quart d’heure : le limiteur de Symfony freine les essais de mots de passe en série.',
+                ],
+            ],
+            screenHeight: 900,
+            coverImage: 'gallery-collection',
             secondaryImages: [
-                'images/screens/gallery-detail.jpg',
-                'images/screens/gallery-about.jpg',
+                'gallery-detail',
+                'gallery-home',
             ],
             gallery: [
                 [
-                    'src' => 'images/screens/gallery-detail.jpg',
+                    'src' => 'gallery-detail',
                     'alt' => 'Fiche détaillée d’une œuvre exposée dans La Galerie',
                     'caption' => 'Fiche d’œuvre : description, technique, dimensions et avis visiteurs',
                 ],
                 [
-                    'src' => 'images/screens/gallery-home.jpg',
+                    'src' => 'gallery-home',
                     'alt' => 'Page d’accueil de La Galerie avec carrousel d’œuvres',
                     'caption' => 'Accueil du site avec mise en avant des tableaux exposés',
                 ],
                 [
-                    'src' => 'images/screens/gallery-about.jpg',
+                    'src' => 'gallery-about',
                     'alt' => 'Page À propos de La Galerie',
                     'caption' => 'Présentation de la galerie et chiffres clés',
                 ],

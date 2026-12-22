@@ -15,6 +15,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\HttpKernelInterface;
+use Twig\Environment;
 
 #[AsCommand(
     name: 'app:export-static',
@@ -25,8 +26,11 @@ final class ExportStaticCommand extends Command
     public function __construct(
         private readonly HttpKernelInterface $kernel,
         private readonly ProjectCatalog $catalog,
+        private readonly Environment $twig,
         #[Autowire('%kernel.project_dir%')]
         private readonly string $projectDir,
+        #[Autowire('%app.site_url%')]
+        private readonly string $siteUrl,
     ) {
         parent::__construct();
     }
@@ -77,11 +81,15 @@ final class ExportStaticCommand extends Command
         // Fallback pages and static hosting helpers
         $tfeUrl = $basePath . '/projets/chalet-location/';
         $fs->dumpFile($targetDir . '/tfe/index.html', $this->buildRedirectHtml($tfeUrl));
-        $fs->dumpFile($targetDir . '/404.html', $fs->readFile($targetDir . '/index.html'));
+        $notFoundHtml = $this->twig->render('@Twig/Exception/error404.html.twig');
+        $fs->dumpFile($targetDir . '/404.html', $this->rewriteBasePath($notFoundHtml, $basePath));
+        $fs->dumpFile($targetDir . '/sitemap.xml', $this->buildSitemap(array_keys($routes)));
+        $fs->dumpFile($targetDir . '/robots.txt', sprintf("User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n", $this->siteUrl));
         $fs->dumpFile($targetDir . '/.nojekyll', '');
 
         $fs->mirror($publicDir . '/assets', $targetDir . '/assets');
         $fs->mirror($publicDir . '/images', $targetDir . '/images');
+        $fs->mirror($publicDir . '/cv', $targetDir . '/cv');
 
         $io->success(sprintf('Export statique terminé dans "%s" (%d pages générées).', $targetDir, count($routes)));
 
@@ -117,11 +125,34 @@ final class ExportStaticCommand extends Command
             $html,
         );
 
+        // Prefix every candidate of srcset attributes ("/a.webp 720w, /b.webp 1440w")
+        $html = (string) preg_replace_callback(
+            '/\bsrcset="([^"]+)"/',
+            static fn (array $m): string => 'srcset="' . preg_replace('#(^|,\s*)/(?!/)#', '$1' . $basePath . '/', $m[1]) . '"',
+            $html,
+        );
+
         // Prefix AssetMapper importmap JSON entries ("/assets/..." and "\/assets\/...")
         $html = str_replace('"/assets/', '"' . $basePath . '/assets/', $html);
         $escapedPrefix = str_replace('/', '\\/', $basePath);
 
         return str_replace('"\/assets\/', '"' . $escapedPrefix . '\/assets\/', $html);
+    }
+
+    /**
+     * @param string[] $uris
+     */
+    private function buildSitemap(array $uris): string
+    {
+        $entries = array_map(
+            fn (string $uri): string => sprintf('  <url><loc>%s%s/</loc></url>', $this->siteUrl, rtrim($uri, '/')),
+            $uris,
+        );
+
+        return "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
+            . "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n"
+            . implode("\n", $entries)
+            . "\n</urlset>\n";
     }
 
     private function buildRedirectHtml(string $targetUrl): string
