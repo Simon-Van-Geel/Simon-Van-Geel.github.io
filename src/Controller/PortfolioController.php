@@ -22,6 +22,7 @@ final class PortfolioController extends AbstractController
         return $this->render('portfolio/index.html.twig', [
             'profile' => $this->catalog->getProfile(),
             'skills' => $this->catalog->getSkills(),
+            'experience' => $this->catalog->getExperience(),
             'projects' => $this->catalog->getAll(),
         ]);
     }

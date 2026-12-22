@@ -36,12 +36,16 @@ final class ExportStaticCommandTest extends KernelTestCase
             self::assertFileExists($tempOutput . '/projets/chalet-location/index.html');
             self::assertFileExists($tempOutput . '/projets/gallery-symfony/index.html');
             self::assertFileExists($tempOutput . '/assets/manifest.json');
-            self::assertFileExists($tempOutput . '/images/screens/chalet-home.jpg');
+            self::assertFileExists($tempOutput . '/images/projects/chalet-home-1440.webp');
+            self::assertDirectoryDoesNotExist($tempOutput . '/cv');
+            self::assertFileExists($tempOutput . '/robots.txt');
+            self::assertStringContainsString('/projets/chalet-location/</loc>', (string) file_get_contents($tempOutput . '/sitemap.xml'));
+            self::assertStringContainsString('Cette page n’existe pas', (string) file_get_contents($tempOutput . '/404.html'));
 
             $indexHtml = file_get_contents($tempOutput . '/index.html');
             self::assertIsString($indexHtml);
             self::assertStringContainsString('href="/portfolio/projets/chalet-location"', $indexHtml);
-            self::assertStringContainsString('src="/portfolio/images/screens/chalet-home.jpg"', $indexHtml);
+            self::assertStringContainsString('srcset="/portfolio/images/projects/chalet-home-720.webp 720w, /portfolio/images/projects/chalet-home-1440.webp 1440w"', $indexHtml);
             self::assertStringContainsString('"/portfolio/assets/', $indexHtml);
         } finally {
             $fs->remove($tempOutput);

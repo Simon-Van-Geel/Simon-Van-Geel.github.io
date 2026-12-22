@@ -1,129 +1,121 @@
 {% extends 'base.html.twig' %}
+{% from '_screen.html.twig' import screen %}
 
-{% block title %}{{ profile.name }} — Développeur Web Full-Stack{% endblock %}
+{% block title %}{{ profile.name }}, développeur web full-stack à Namur{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script type="application/ld+json">{{ {
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: profile.name,
+        jobTitle: profile.role,
+        url: site_url ~ '/',
+        email: profile.email,
+        sameAs: [profile.githubProfile, profile.linkedinUrl],
+        knowsAbout: ['Symfony', 'PHP', 'Vue.js', 'MySQL', 'Stripe']
+    }|json_encode(constant('JSON_UNESCAPED_UNICODE') b-or constant('JSON_HEX_TAG'))|raw }}</script>
+{% endblock %}
 
 {% block body %}
-    {# HERO BANNER #}
-    <section class="hero-banner">
-        <div class="hero-shapes" aria-hidden="true">
-            <div class="blob blob--hero-light"></div>
-            <div class="blob blob--hero-dark"></div>
+    <section class="hero">
+        <div class="hero__copy">
+            <h1>{{ profile.name }}<span>{{ profile.role }}</span></h1>
+            <p class="hero__intro">{{ profile.intro }}</p>
+            <div class="hero__actions">
+                <a href="#projets" class="button button--primary">Voir mes projets</a>
+                <a href="#contact" class="button">Me contacter</a>
+            </div>
+            <p class="hero__availability">{{ profile.availability }}</p>
         </div>
 
-        <div class="hero-banner__content">
-            <h1>
-                {% for line in profile.heroLines %}
-                    <span>{{ line }}</span>
-                {% endfor %}
-            </h1>
-        </div>
-
-        <a href="#a-propos" class="scroll-cue" aria-label="Descendre vers la présentation">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
+        <a href="{{ path('app_project_show', {slug: 'chalet-location'}) }}" class="hero__visual" aria-label="Voir le projet Chalet Gérardmer">
+            <span class="blob" aria-hidden="true"></span>
+            {{ screen('chalet-calendar', 'Réservation du chalet : choix de la formule et des dates', 790, '(max-width: 960px) 90vw, 620px', true) }}
+            {{ screen('chalet-account', 'Espace client du chalet avec le solde restant à payer', 790, '(max-width: 960px) 55vw, 380px') }}
         </a>
     </section>
 
-    {# ABOUT & SKILLS #}
-    <section id="a-propos" class="about-section">
-        <div class="about-card" data-reveal-target="item">
-            <h2>{{ profile.aboutTitle }}</h2>
-            {% for paragraph in profile.aboutParagraphs %}
-                <p{% if not loop.first %} style="margin-top: 1.1rem;"{% endif %}>{{ paragraph|raw }}</p>
-            {% endfor %}
-            <p class="about-links">
-                <a href="{{ path('app_project_show', {slug: 'chalet-location'}) }}">Voir mon TFE</a>
-                <span>·</span>
-                <a href="{{ profile.githubRepos }}" target="_blank" rel="noopener noreferrer">GitHub</a>
-                <span>·</span>
-                <a href="{{ profile.linkedinUrl }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </p>
-        </div>
-
-        <div class="skills-grid">
-            {% for skill in skills %}
-                <article class="skill-col"{% if skill.title == 'Langues' %} style="grid-column: 1 / -1;"{% endif %} data-reveal-target="item">
-                    <h3>{{ skill.title }}</h3>
-                    <ul class="skill-items">
-                        {% for item in skill.items %}
-                            <li>{{ item }}</li>
-                        {% endfor %}
-                    </ul>
-                </article>
-            {% endfor %}
-        </div>
-    </section>
-
-    {# WORK SHOWCASE (IMAGE-FIRST ALTERNATING ROWS) #}
     <section id="projets" class="work-section">
+        <h2 class="section-title">Projets</h2>
         {% for project in projects %}
-            <article class="work-row {{ loop.index is even ? 'work-row--reverse' : '' }} {{ project.featured ? 'work-row--featured' : '' }}" data-reveal-target="item">
-                <div class="work-visual">
-                    <div class="blob blob--work" aria-hidden="true"></div>
-                    <a href="{{ path('app_project_show', {slug: project.slug}) }}" class="work-shot-group">
-                        <img
-                            src="{{ asset(project.coverImage) }}"
-                            alt="{{ project.title }}"
-                            class="work-shot-main"
-                            width="1440"
-                            height="900"
-                            loading="lazy"
-                        >
-                        {% if project.secondaryImages is not empty %}
-                            <div class="work-shot-strip">
-                                {% for extra in project.secondaryImages %}
-                                    <img
-                                        src="{{ asset(extra) }}"
-                                        alt="{{ project.title }} — aperçu {{ loop.index }}"
-                                        width="1440"
-                                        height="900"
-                                        loading="lazy"
-                                    >
-                                {% endfor %}
-                            </div>
-                        {% endif %}
-                    </a>
-                </div>
+            <article class="work-row{{ loop.index is even ? ' work-row--reverse' }}">
+                <a href="{{ path('app_project_show', {slug: project.slug}) }}" class="work-shots" tabindex="-1" aria-hidden="true">
+                    {{ screen(project.coverImage, '', project.screenHeight, '(max-width: 960px) 90vw, 660px') }}
+                    {% for extra in project.secondaryImages %}
+                        {{ screen(extra, '', project.screenHeight, '(max-width: 960px) 45vw, 330px') }}
+                    {% endfor %}
+                </a>
 
                 <div class="work-copy">
-                    <span class="work-kicker">{{ project.contextLabel }}</span>
                     <h3>{{ project.title }}</h3>
+                    <p class="work-context">{{ project.contextLabel }}</p>
                     <p>{{ project.summary }}</p>
-                    <a href="{{ path('app_project_show', {slug: project.slug}) }}" class="work-link">
-                        Voir les images du projet
-                    </a>
+                    <ul class="tool-list" aria-label="Technologies">
+                        {% for tool in project.tools %}
+                            <li>{{ tool }}</li>
+                        {% endfor %}
+                    </ul>
+                    <p class="work-links">
+                        <a href="{{ path('app_project_show', {slug: project.slug}) }}">Voir le projet<span class="visually-hidden"> {{ project.title }}</span></a>
+                        <a href="{{ project.githubUrl }}" target="_blank" rel="noopener noreferrer">Code sur GitHub</a>
+                    </p>
                 </div>
             </article>
         {% endfor %}
     </section>
 
-    {# CONTACT SECTION #}
-    <section id="contact" class="contact-section">
-        <div class="contact-banner" data-reveal-target="item">
-            <div class="blob blob--contact" aria-hidden="true"></div>
-            <h2>Me <span>contacter</span></h2>
-            <p class="contact-sub">
-                Disponible pour un poste de développeur web en région de <strong>Namur, Philippeville</strong> et alentours (ou en hybride/télétravail).
-            </p>
-            <div class="contact-cards">
-                <a href="mailto:{{ profile.email }}" class="contact-item">
-                    <span>E-mail</span>
-                    <strong>{{ profile.email }}</strong>
-                </a>
-                <a href="tel:{{ profile.phoneHref }}" class="contact-item">
-                    <span>Téléphone</span>
-                    <strong>{{ profile.phoneDisplay }}</strong>
-                </a>
-                <a href="{{ profile.linkedinUrl }}" target="_blank" rel="noopener noreferrer" class="contact-item">
-                    <span>LinkedIn</span>
-                    <strong>Voir mon profil ↗</strong>
-                </a>
-                <a href="{{ profile.githubRepos }}" target="_blank" rel="noopener noreferrer" class="contact-item">
-                    <span>GitHub</span>
-                    <strong>Voir mes dépôts ↗</strong>
-                </a>
-            </div>
+    <section id="parcours" class="career-section">
+        <h2 class="section-title">Parcours</h2>
+        {% for step in experience %}
+            <article class="career-row">
+                <p class="career-period">{{ step.period }}</p>
+                <div>
+                    <h3>{{ step.title }}</h3>
+                    <p class="career-place">{{ step.place }}</p>
+                    <p>{{ step.summary }}</p>
+                    {% if step.points is not empty %}
+                        <ul>
+                            {% for point in step.points %}
+                                <li>{{ point }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+    </section>
+
+    <section id="a-propos" class="about-section">
+        <div class="about-copy">
+            <h2>{{ profile.aboutTitle }}</h2>
+            {% for paragraph in profile.aboutParagraphs %}
+                <p>{{ paragraph }}</p>
+            {% endfor %}
         </div>
+
+        <div class="skills-grid">
+            {% for skill in skills %}
+                <div class="skill-col">
+                    <h3>{{ skill.title }}</h3>
+                    <ul>
+                        {% for item in skill.items %}
+                            <li>{{ item }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <h2>Me contacter</h2>
+        <p>{{ profile.availability }}</p>
+        <a href="mailto:{{ profile.email }}" class="contact-email">{{ profile.email }}</a>
+        <ul class="contact-links">
+            <li><a href="tel:{{ profile.phoneHref }}">{{ profile.phoneDisplay }}</a></li>
+            <li><a href="{{ profile.linkedinUrl }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="{{ profile.githubRepos }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
     </section>
 {% endblock %}
