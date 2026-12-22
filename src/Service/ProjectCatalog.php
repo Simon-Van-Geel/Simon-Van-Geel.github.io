@@ -187,6 +187,10 @@ final class ProjectCatalog
                     'text' => 'Elle est créée à la réception du webhook Stripe, après vérification de sa signature. Un paiement abandonné ne bloque donc aucune date du calendrier.',
                 ],
                 [
+                    'title' => 'Deux clients ne peuvent pas obtenir les mêmes dates',
+                    'text' => 'Quand le paiement arrive, Symfony verrouille les étages concernés et revérifie les dates dans une transaction. Si un autre client a payé entre-temps, le second est remboursé automatiquement et prévenu par e-mail.',
+                ],
+                [
                     'title' => 'Le contrat part avec la confirmation',
                     'text' => 'Dès que l’acompte est réglé, l’application génère le contrat en PDF et l’envoie au client en pièce jointe.',
                 ],
