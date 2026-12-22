@@ -24,7 +24,7 @@
             <p class="hero__intro">{{ profile.intro }}</p>
             <div class="hero__actions">
                 <a href="#projets" class="button button--primary">Voir mes projets</a>
-                <a href="{{ asset('cv/cv-simon-van-geel.pdf') }}" target="_blank" class="button">Ouvrir mon CV</a>
+                <a href="#contact" class="button">Me contacter</a>
             </div>
             <p class="hero__availability">{{ profile.availability }}</p>
         </div>
@@ -116,7 +116,6 @@
             <li><a href="tel:{{ profile.phoneHref }}">{{ profile.phoneDisplay }}</a></li>
             <li><a href="{{ profile.linkedinUrl }}" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             <li><a href="{{ profile.githubRepos }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-            <li><a href="{{ asset('cv/cv-simon-van-geel.pdf') }}" target="_blank">CV (PDF)</a></li>
         </ul>
     </section>
 {% endblock %}

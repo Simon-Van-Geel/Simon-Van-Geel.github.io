@@ -25,7 +25,7 @@ final class PortfolioControllerTest extends WebTestCase
         self::assertSelectorTextNotContains('body', 'PC Express');
         self::assertSelectorTextContains('body', 'simvangeel@gmail.com');
         self::assertSelectorTextContains('body', 'Province de Namur');
-        self::assertSelectorExists('a[href="/cv/cv-simon-van-geel.pdf"]');
+        self::assertSelectorNotExists('a[href$=".pdf"]');
         self::assertSelectorExists('meta[property="og:image"]');
         self::assertCount(0, $crawler->filter('form'));
         self::assertCount(2, $crawler->filter('.work-row'));

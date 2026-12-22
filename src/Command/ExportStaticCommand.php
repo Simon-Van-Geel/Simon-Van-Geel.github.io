@@ -89,7 +89,6 @@ final class ExportStaticCommand extends Command
 
         $fs->mirror($publicDir . '/assets', $targetDir . '/assets');
         $fs->mirror($publicDir . '/images', $targetDir . '/images');
-        $fs->mirror($publicDir . '/cv', $targetDir . '/cv');
 
         $io->success(sprintf('Export statique terminé dans "%s" (%d pages générées).', $targetDir, count($routes)));
 

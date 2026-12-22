@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="{% block meta_description %}Simon Van Geel, développeur web full-stack Symfony et Vue.js à Namur. Découvrez mes projets, mon parcours et mon CV.{% endblock %}">
+    <meta name="description" content="{% block meta_description %}Simon Van Geel, développeur web full-stack Symfony et Vue.js à Namur. Découvrez mes projets et mon parcours.{% endblock %}">
     <title>{% block title %}Simon Van Geel, développeur web full-stack{% endblock %}</title>
 
     {% block seo %}
@@ -45,7 +45,6 @@
             <a href="{{ path('app_home') }}#parcours">Parcours</a>
             <a href="{{ path('app_home') }}#a-propos">À propos</a>
             <a href="{{ path('app_home') }}#contact">Contact</a>
-            <a href="{{ asset('cv/cv-simon-van-geel.pdf') }}" target="_blank" class="site-nav__cv">CV (PDF)</a>
         </nav>
 
         <button
@@ -77,7 +76,6 @@
             <a href="{{ path('app_home') }}#parcours" data-action="click->navbar#close">Parcours</a>
             <a href="{{ path('app_home') }}#a-propos" data-action="click->navbar#close">À propos</a>
             <a href="{{ path('app_home') }}#contact" data-action="click->navbar#close">Contact</a>
-            <a href="{{ asset('cv/cv-simon-van-geel.pdf') }}" target="_blank" data-action="click->navbar#close">CV (PDF)</a>
         </nav>
     </div>
 

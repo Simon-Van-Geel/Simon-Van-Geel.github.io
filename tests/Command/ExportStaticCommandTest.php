@@ -37,7 +37,7 @@ final class ExportStaticCommandTest extends KernelTestCase
             self::assertFileExists($tempOutput . '/projets/gallery-symfony/index.html');
             self::assertFileExists($tempOutput . '/assets/manifest.json');
             self::assertFileExists($tempOutput . '/images/projects/chalet-home-1440.webp');
-            self::assertFileExists($tempOutput . '/cv/cv-simon-van-geel.pdf');
+            self::assertDirectoryDoesNotExist($tempOutput . '/cv');
             self::assertFileExists($tempOutput . '/robots.txt');
             self::assertStringContainsString('/projets/chalet-location/</loc>', (string) file_get_contents($tempOutput . '/sitemap.xml'));
             self::assertStringContainsString('Cette page n’existe pas', (string) file_get_contents($tempOutput . '/404.html'));
